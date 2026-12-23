@@ -1,0 +1,68 @@
+# tradingcc 配置文件模板
+# 使用方法：复制为同目录下的 settings.yaml，再填入你自己的密钥（settings.yaml 已被 .gitignore 忽略，不会提交）
+# 所有配置项都有默认值，可按需修改
+
+# ============================================================
+# 主 Agent LLM 配置
+# ============================================================
+llm:
+  provider: "deepseek"           # ollama / openai / dashscope / deepseek / anthropic
+  model: "deepseek-v4-pro"
+  base_url: "https://api.deepseek.com"
+  api_key: ""                    # 可选，ollama 不需要
+  temperature: 0.2
+  max_tokens: 4096
+  disable_thinking: true         # 禁用 thinking 模式，避免 reasoning_content 传递问题
+
+# ============================================================
+# 子 Agent LLM 配置（可与主 Agent 不同）
+# 未配置的字段会继承 llm 配置
+# ============================================================
+sub_agent_llm:
+  provider: "deepseek"
+  model: "deepseek-v4-pro"
+  base_url: "https://api.deepseek.com"
+  temperature: 0.1             # 子 Agent 使用更低温度以提高稳定性
+  max_tokens: 4096
+  disable_thinking: true       # 禁用 thinking 模式
+
+# ============================================================
+# Agent Loop 配置
+# ============================================================
+agent_loop:
+  max_iterations: 100          # 主 Agent 最大循环次数
+  max_tokens: 4096
+  temperature: 0.7
+  context_window: 64000        # 输入上下文窗口（估算 token 上限），L3/L1/L2 处理后仍超过则触发 L4 全量摘要
+
+# ============================================================
+# 子 Agent 配置
+# ============================================================
+sub_agents:
+  max_iterations: 10           # 每个子 Agent 最大循环次数
+
+# ============================================================
+# 数据源配置（可选，覆盖原项目 .env 中的配置）
+# ============================================================
+data_sources:
+  tushare_token: ""
+  alpha_vantage_key: ""
+  finnhub_api_key: ""
+  # google_api_key: ""
+  # dashscope_api_key: ""
+  # deepseek_api_key: ""
+
+# ============================================================
+# 路径配置
+# ============================================================
+paths:
+  results_dir: "./results"
+  logs_dir: "./logs"
+  cache_dir: "./cache"
+
+# ============================================================
+# 日志配置
+# ============================================================
+logging:
+  level: "INFO"                # DEBUG / INFO / WARNING / ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

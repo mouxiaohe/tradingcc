@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 本地配置与密钥
+.env
+config/settings.yaml
+
+# 运行时输出
+logs/
+results/
+cache/
+eval/results/
+.memory/
+.session/
+.task_outputs/
+.tasks/
+
+# 编辑器与工具
+.vscode/
+.qoder/
+
+# 临时文件与草稿
+/*.js
+/bing1.html
+/shfe.html
+/shfe_rules.html
+/image.png
+/test.txt
+/tests/recheck_output.txt
+/FinGAIA_*.xlsx
+/对照.md
+/每日改造总结.md
+/my_migration_plan.md
