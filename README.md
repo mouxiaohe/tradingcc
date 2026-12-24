@@ -132,13 +132,11 @@ flowchart TB
 
 ### 演示视频
 
-> 📹 **演示视频占位｜待录制**
->
-> 录制完成后，将视频文件或链接替换本段即可。建议内容：`/set` 设定股票与日期 → 主 Agent 用 `task` 派出 4 个分析师 → 投资辩论 → 风险评估 → 输出最终报告。
+[![TradingCC 演示视频封面](docs/demo-cover.png)](docs/demo.mp4)
 
-<!-- 录制完成后可替换为：
-[![TradingCC 演示视频](docs/demo-cover.png)](https://github.com/user-attachments/assets/<video-id>)
--->
+▶ [观看演示视频](docs/demo.mp4)（约 87 秒，完整演示了从启动、四个分析师、投资辩论、风险评估到最终报告的全过程）
+
+<!-- 可选内嵌播放：将 GitHub 附件上传后得到的 user-attachments 链接单独粘贴在此行下方（没有链接时可忽略）。 -->
 
 ### 示例输出（节选）
 
@@ -248,6 +246,7 @@ tradingcc/
 ├── memory/                  # 长期记忆存储与提取
 ├── hooks/                   # 生命周期事件与任务 / 记忆 Hook
 ├── scheduler/               # Cron 调度与后台任务（实验性）
+├── docs/                    # 演示视频与封面图
 ├── config/                  # 配置加载与示例
 ├── eval/                    # FinGAIA 评测脚本与适配测试集
 ├── scripts/                 # 辅助脚本

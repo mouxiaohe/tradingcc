@@ -388,6 +388,7 @@ class RiskLeader:
             ticker=ticker,
             market_name=market_info["market_name"],
             market_label=market_label,
+            current_date=self.context.trade_date,
             currency_name=market_info["currency_name"],
             currency_symbol=market_info["currency_symbol"],
             reports=self._format_reports(),

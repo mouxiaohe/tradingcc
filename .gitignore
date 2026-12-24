@@ -15,6 +15,10 @@ eval/results/
 .session/
 .task_outputs/
 .tasks/
+.teams/
+.worktrees/
+.scheduled_tasks.json
+.pytest_cache/
 
 # 编辑器与工具
 .vscode/
